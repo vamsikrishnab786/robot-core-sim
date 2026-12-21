@@ -125,11 +125,20 @@ src/robot_core/
     sim.py               joint dynamics + noisy encoder
     topics.py            pub/sub topics with QoS settings
 tests/                   unit and integration tests
+cpp/                     C++17 port of the PID controller
 ```
+
+## C++ module
+
+The PID controller is also ported to C++17 in [`cpp/`](cpp/) - same
+algorithm and defaults as `src/robot_core/pid.py`, verified to produce
+identical output on a fixed test sequence. The rest of the simulation
+remains Python; `cpp/README.md` maps each Python construct to its C++
+equivalent.
 
 ## Possible extensions
 
 - Second joint with a coupled trajectory (linear interpolation between
   waypoints) to discuss multi-joint coordination
-- A C++ port of the control loop (same design, RAII + CMake + GoogleTest)
-  to demonstrate the language ramp-up on identical architecture
+- Port the remaining modules to C++ (control loop next), following the
+  PID port in `cpp/` - same design, RAII + CMake + GoogleTest
